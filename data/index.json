@@ -1,0 +1,1529 @@
+{
+ "generated_at": "2026-12-16T03:39:41+08:00",
+ "issues": {
+  "2026261": {
+   "articles": 4,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "2026262": {
+   "articles": 4,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "267": {
+   "articles": 12,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "268": {
+   "articles": 208,
+   "merchants": 2,
+   "tampered_events": 0
+  },
+  "269": {
+   "articles": 53,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "270": {
+   "articles": 12,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "272": {
+   "articles": 2,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "273": {
+   "articles": 2,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "276": {
+   "articles": 155,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "277": {
+   "articles": 1,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "281": {
+   "articles": 480,
+   "merchants": 3,
+   "tampered_events": 0
+  },
+  "288": {
+   "articles": 160,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "294": {
+   "articles": 106,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "295": {
+   "articles": 106,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "331": {
+   "articles": 20,
+   "merchants": 1,
+   "tampered_events": 0
+  },
+  "334": {
+   "articles": 6740,
+   "merchants": 33,
+   "tampered_events": 0
+  },
+  "335": {
+   "articles": 18758,
+   "merchants": 75,
+   "tampered_events": 0
+  },
+  "336": {
+   "articles": 12781,
+   "merchants": 50,
+   "tampered_events": 0
+  }
+ },
+ "merchants": [
+  {
+   "articles": 2,
+   "issues": [
+    "272",
+    "273"
+   ],
+   "merchant_id": 28,
+   "name": "一生平安",
+   "new": 2,
+   "tampered": 0
+  },
+  {
+   "articles": 299,
+   "issues": [
+    "336"
+   ],
+   "merchant_id": 29,
+   "name": "福彩3D",
+   "new": 299,
+   "tampered": 0
+  },
+  {
+   "articles": 4,
+   "issues": [
+    "2026261",
+    "2026262"
+   ],
+   "merchant_id": 32,
+   "name": "管理员9847",
+   "new": 4,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 39,
+   "name": "管理员4485",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 49,
+   "name": "用户8003",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 50,
+   "name": "用户2005",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 30,
+   "issues": [
+    "334"
+   ],
+   "merchant_id": 52,
+   "name": "cyr",
+   "new": 30,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 53,
+   "name": "万事帮",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 82,
+   "name": "福体好料",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 250,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 83,
+   "name": "福彩一家人",
+   "new": 250,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 102,
+   "name": "19943287008",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 103,
+   "name": "19943287007",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 196,
+   "name": "c",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 219,
+   "name": "河南铭央贸易",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 220,
+   "name": "福满财",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 192,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 298,
+   "name": "幸运家",
+   "new": 192,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 299,
+   "name": "13005018078",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 734,
+   "name": "福旺料",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 759,
+   "name": "盈彩",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 978,
+   "name": "大咖云集",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 1048,
+   "name": "13086009426",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 1049,
+   "name": "测试",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 106,
+   "issues": [
+    "294",
+    "295"
+   ],
+   "merchant_id": 1125,
+   "name": "彩民论坛",
+   "new": 106,
+   "tampered": 0
+  },
+  {
+   "articles": 160,
+   "issues": [
+    "281",
+    "336"
+   ],
+   "merchant_id": 1281,
+   "name": "福宝多多",
+   "new": 160,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 2129,
+   "name": "预测大师",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 299,
+   "issues": [
+    "336"
+   ],
+   "merchant_id": 2188,
+   "name": "老鬼福彩",
+   "new": 299,
+   "tampered": 0
+  },
+  {
+   "articles": 299,
+   "issues": [
+    "336"
+   ],
+   "merchant_id": 3532,
+   "name": "福体精选联盟",
+   "new": 299,
+   "tampered": 0
+  },
+  {
+   "articles": 20,
+   "issues": [
+    "331",
+    "334"
+   ],
+   "merchant_id": 4325,
+   "name": "福体大师",
+   "new": 20,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 4580,
+   "name": "好料王",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 174,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 4581,
+   "name": "料仓",
+   "new": 174,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 4591,
+   "name": "福体好料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 299,
+   "issues": [
+    "336"
+   ],
+   "merchant_id": 4673,
+   "name": "福体精准论坛推荐",
+   "new": 299,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 6516,
+   "name": "17776996495",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "336"
+   ],
+   "merchant_id": 6817,
+   "name": "3D料行",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 6884,
+   "name": "福体一家",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 8153,
+   "name": "福家导航",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 281,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 8974,
+   "name": "福体好料",
+   "new": 281,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 10286,
+   "name": "花开富贵",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 11083,
+   "name": "17889868618",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 11099,
+   "name": "好彩福体彩坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 11310,
+   "name": "森",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 11907,
+   "name": "我想站起来",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 11972,
+   "name": "精准资料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335"
+   ],
+   "merchant_id": 13185,
+   "name": "福体论坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 13366,
+   "name": "拖拉明",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 16340,
+   "name": "精准福家好料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 160,
+   "issues": [
+    "288",
+    "336"
+   ],
+   "merchant_id": 17465,
+   "name": "金牌讲师",
+   "new": 160,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 19869,
+   "name": "神马",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 160,
+   "issues": [
+    "281",
+    "336"
+   ],
+   "merchant_id": 20361,
+   "name": "福家有料",
+   "new": 160,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 20476,
+   "name": "17788448827",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 20479,
+   "name": "好天王🅰️🅰️🅰️",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 20698,
+   "name": "🀄福彩🀄",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 155,
+   "issues": [
+    "268",
+    "276"
+   ],
+   "merchant_id": 21085,
+   "name": "大咖讲师",
+   "new": 155,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 21687,
+   "name": "洋洋得意",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 21756,
+   "name": "数字大法师",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 21834,
+   "name": "正义使者",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 30,
+   "issues": [
+    "334"
+   ],
+   "merchant_id": 22061,
+   "name": "测试商家",
+   "new": 30,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 22117,
+   "name": "百夫长",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 22527,
+   "name": "福体好料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 22528,
+   "name": "福体好料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 23727,
+   "name": "火焰🔥骷髅",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 53,
+   "issues": [
+    "268",
+    "269"
+   ],
+   "merchant_id": 24367,
+   "name": "13687531258",
+   "new": 53,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 24695,
+   "name": "15607563673",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 25095,
+   "name": "吐哥哥",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 25158,
+   "name": "好运发财",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 25447,
+   "name": "淘淘",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 12,
+   "issues": [
+    "267",
+    "270"
+   ],
+   "merchant_id": 26730,
+   "name": "17608968253",
+   "new": 12,
+   "tampered": 0
+  },
+  {
+   "articles": 124,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 27240,
+   "name": "常胜将军",
+   "new": 124,
+   "tampered": 0
+  },
+  {
+   "articles": 148,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 27242,
+   "name": "十拿九稳",
+   "new": 148,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 28668,
+   "name": "福体双料彩坛",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 28743,
+   "name": "13398933393",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 254,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 29608,
+   "name": "顶级单挑",
+   "new": 254,
+   "tampered": 0
+  },
+  {
+   "articles": 210,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 31452,
+   "name": "小鬼福彩",
+   "new": 210,
+   "tampered": 0
+  },
+  {
+   "articles": 1,
+   "issues": [
+    "277"
+   ],
+   "merchant_id": 31689,
+   "name": "旧版测试",
+   "new": 1,
+   "tampered": 0
+  },
+  {
+   "articles": 272,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 32552,
+   "name": "彩坛好料",
+   "new": 272,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "336"
+   ],
+   "merchant_id": 32993,
+   "name": "高级料王",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 33407,
+   "name": "13976788815",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 84,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 33888,
+   "name": "精选好料",
+   "new": 84,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 34108,
+   "name": "深圳琼燕",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 126,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 34184,
+   "name": "大师讲解",
+   "new": 126,
+   "tampered": 0
+  },
+  {
+   "articles": 92,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 34566,
+   "name": "胆定乾坤",
+   "new": 92,
+   "tampered": 0
+  },
+  {
+   "articles": 236,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 34663,
+   "name": "福体作业超市",
+   "new": 236,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "336"
+   ],
+   "merchant_id": 34812,
+   "name": "鸿运彩坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335"
+   ],
+   "merchant_id": 35250,
+   "name": "福体鸿运论坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 236,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 35701,
+   "name": "并肩迎好运",
+   "new": 236,
+   "tampered": 0
+  },
+  {
+   "articles": 236,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 35725,
+   "name": "好财好料",
+   "new": 236,
+   "tampered": 0
+  },
+  {
+   "articles": 160,
+   "issues": [
+    "281",
+    "336"
+   ],
+   "merchant_id": 36516,
+   "name": "精选好料",
+   "new": 160,
+   "tampered": 0
+  },
+  {
+   "articles": 299,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 36730,
+   "name": "好料",
+   "new": 299,
+   "tampered": 0
+  },
+  {
+   "articles": 116,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 36965,
+   "name": "福体猛料",
+   "new": 116,
+   "tampered": 0
+  },
+  {
+   "articles": 120,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 36966,
+   "name": "料神",
+   "new": 120,
+   "tampered": 0
+  },
+  {
+   "articles": 148,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 36967,
+   "name": "料王",
+   "new": 148,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 37113,
+   "name": "财神好料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 37305,
+   "name": "冰岛🔥咖啡",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 38078,
+   "name": "好财神",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 38412,
+   "name": "🧑‍🎄新疆一休推荐🧑‍🎄",
+   "skipped": "no_target_issue",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335"
+   ],
+   "merchant_id": 39612,
+   "name": "好彩发发发",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 41141,
+   "name": "福星好料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 41458,
+   "name": "13900000099",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 106,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 42331,
+   "name": "谷料",
+   "new": 106,
+   "tampered": 0
+  },
+  {
+   "articles": 266,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 43788,
+   "name": "3D单挑王",
+   "new": 266,
+   "tampered": 0
+  },
+  {
+   "articles": 236,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 43807,
+   "name": "精准资料",
+   "new": 236,
+   "tampered": 0
+  },
+  {
+   "articles": 184,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 44692,
+   "name": "好料王",
+   "new": 184,
+   "tampered": 0
+  },
+  {
+   "articles": 266,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 44772,
+   "name": "3D单挑王",
+   "new": 266,
+   "tampered": 0
+  },
+  {
+   "articles": 160,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 44788,
+   "name": "福体好料",
+   "new": 160,
+   "tampered": 0
+  },
+  {
+   "articles": 264,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 45345,
+   "name": "福财论坛",
+   "new": 264,
+   "tampered": 0
+  },
+  {
+   "articles": 140,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 47210,
+   "name": "腾龙好料",
+   "new": 140,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 47544,
+   "name": "福福如意",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 47676,
+   "name": "惊天一注",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 47802,
+   "name": "19989100070",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 112,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 48073,
+   "name": "福瑞料阁",
+   "new": 112,
+   "tampered": 0
+  },
+  {
+   "articles": 188,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 48108,
+   "name": "福好运",
+   "new": 188,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335"
+   ],
+   "merchant_id": 48818,
+   "name": "特级军团",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 299,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 49133,
+   "name": "直选王",
+   "new": 299,
+   "tampered": 0
+  },
+  {
+   "articles": 267,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 49164,
+   "name": "福体好料",
+   "new": 267,
+   "tampered": 0
+  },
+  {
+   "articles": 254,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 49166,
+   "name": "福运猛料",
+   "new": 254,
+   "tampered": 0
+  },
+  {
+   "articles": 281,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 49912,
+   "name": "来财",
+   "new": 281,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335"
+   ],
+   "merchant_id": 50249,
+   "name": "福体精英团",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 297,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 50250,
+   "name": "福体数据库",
+   "new": 297,
+   "tampered": 0
+  },
+  {
+   "articles": 298,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 50251,
+   "name": "料直王",
+   "new": 298,
+   "tampered": 0
+  },
+  {
+   "articles": 297,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 50252,
+   "name": "福体精选",
+   "new": 297,
+   "tampered": 0
+  },
+  {
+   "articles": 280,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 50253,
+   "name": "福家料王",
+   "new": 280,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 50380,
+   "name": "料王精选",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 297,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 50876,
+   "name": "好料大咖",
+   "new": 297,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335"
+   ],
+   "merchant_id": 50914,
+   "name": "福体彩坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 114,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 50915,
+   "name": "十拿九胜",
+   "new": 114,
+   "tampered": 0
+  },
+  {
+   "articles": 208,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 51428,
+   "name": "好料大神",
+   "new": 208,
+   "tampered": 0
+  },
+  {
+   "articles": 296,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 52709,
+   "name": "直选好料",
+   "new": 296,
+   "tampered": 0
+  },
+  {
+   "articles": 297,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 52746,
+   "name": "鸿运锦程",
+   "new": 297,
+   "tampered": 0
+  },
+  {
+   "articles": 200,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 53054,
+   "name": "精准福体",
+   "new": 200,
+   "tampered": 0
+  },
+  {
+   "articles": 254,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 53459,
+   "name": "好运连连",
+   "new": 254,
+   "tampered": 0
+  },
+  {
+   "articles": 299,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 55162,
+   "name": "福体论坛",
+   "new": 299,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335"
+   ],
+   "merchant_id": 56331,
+   "name": "福体论坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 47,
+   "issues": [
+    "334"
+   ],
+   "merchant_id": 57153,
+   "name": "观势论坛",
+   "new": 47,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 57411,
+   "name": "彩运好料",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "334",
+    "335"
+   ],
+   "merchant_id": 58767,
+   "name": "福体彩坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 59039,
+   "name": "福体顶尖云端",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 59040,
+   "name": "全网论坛",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 59045,
+   "name": "13118905263",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 59088,
+   "name": "彩运连连",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 59171,
+   "name": "料如神彩",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 0,
+   "issues": [],
+   "merchant_id": 59178,
+   "name": "福体资料库",
+   "skipped": "no_articles",
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 60009,
+   "name": "一缕阳光",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 60012,
+   "name": "18789231276",
+   "new": 300,
+   "tampered": 0
+  },
+  {
+   "articles": 300,
+   "issues": [
+    "335",
+    "336"
+   ],
+   "merchant_id": 61449,
+   "name": "15607536221",
+   "new": 300,
+   "tampered": 0
+  }
+ ],
+ "run": {
+  "articles_scanned": 21954,
+  "changed_articles": 0,
+  "new_articles": 21954,
+  "publishers": 144
+ },
+ "tamper_log": []
+}

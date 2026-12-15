@@ -68,16 +68,15 @@ def merchant_articles(mid, max_pages=15):
     """Fetch newest-first pages until a whole page contains NO target-issue
     article (issue families interleave in time, so tail-check truncation is
     unsound). Bounded by max_pages; huge merchants mark truncation."""
-    out, target = [], None
+    out = []
     for p in range(1, max_pages+1):
         try: lst = merchant_page(mid, p)
         except Exception: break
         if not lst: break
         out += lst
         if len(lst) < 100: break
-        if target is None:
-            target = pick_issues(out)
-            if not target: break
+        target = pick_issues(out)
+        if not target: break
         if not any(_iss(a) in target for a in lst):
             break
     return out
@@ -102,6 +101,20 @@ def norm_record(det, expert=""):
         "create_time": det.get("create_time"), "update_time": det.get("update_time"),
         "sha": sha((det.get("content") or "")+"|"+(det.get("append_content") or "")+"|"+json.dumps(imgs)),
     }
+
+
+def is_backdated(rec, first_seen, grace_min=45):
+    """True if article existed >grace_min before first capture (survived a full
+    scan cycle unseen -> coverage miss or backdated insert). Fresh publishes
+    within one scan cycle are normal business, not tampering."""
+    ct = rec.get("create_time")
+    if not ct: return False
+    try:
+        created = datetime.strptime(str(ct)[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)
+        seen = datetime.fromisoformat(first_seen)
+        return (seen - created).total_seconds() > grace_min * 60
+    except Exception:
+        return False
 
 def diff_article(old, new):
     ch = {}
@@ -183,7 +196,8 @@ def main():
                 if o.get("changes"): rec["changes"], rec["tampered"] = o["changes"], True
             else:
                 rec["first_seen"] = ts
-                if old_map:  # baseline existed -> mid-monitoring addition
+                if old_map and is_backdated(rec, ts):  # baseline existed + old create_time -> suspicious insert
+                    rec["tampered"] = True
                     tcount += 1
                     tamper_events.append({"at": ts, "article_id": aid, "merchant_id": mid,
                         "merchant": name, "issue": iss, "fields": ["__added__"],
