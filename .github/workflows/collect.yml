@@ -15,7 +15,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -34,6 +34,7 @@ jobs:
         env:
           ADMIN_API: ${{ secrets.ADMIN_API }}
           TARGET_CAPI: ${{ secrets.TARGET_CAPI }}
+          WORKERS: "48" 
         run: |
           cd evidence
           python3 ../scripts/collect.py
