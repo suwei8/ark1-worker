@@ -64,9 +64,10 @@ def pick_issues(arts):
         sel.update(top)
     return sel
 
-def merchant_articles(mid, max_pages=10):
-    """Fetch newest-first pages until the page tail leaves the target issue set,
-    so no in-scope article is truncated away."""
+def merchant_articles(mid, max_pages=15):
+    """Fetch newest-first pages until a whole page contains NO target-issue
+    article (issue families interleave in time, so tail-check truncation is
+    unsound). Bounded by max_pages; huge merchants mark truncation."""
     out, target = [], None
     for p in range(1, max_pages+1):
         try: lst = merchant_page(mid, p)
@@ -76,9 +77,8 @@ def merchant_articles(mid, max_pages=10):
         if len(lst) < 100: break
         if target is None:
             target = pick_issues(out)
-        if target and _iss(lst[-1]) not in target:
-            break
-        if p == 1 and target is None:
+            if not target: break
+        if not any(_iss(a) in target for a in lst):
             break
     return out
 
