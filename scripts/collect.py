@@ -103,7 +103,7 @@ def norm_record(det, expert=""):
     }
 
 
-def is_backdated(rec, first_seen, grace_min=45):
+def is_backdated(rec, first_seen, grace_min=60):
     """True if article existed >grace_min before first capture (survived a full
     scan cycle unseen -> coverage miss or backdated insert). Fresh publishes
     within one scan cycle are normal business, not tampering."""
