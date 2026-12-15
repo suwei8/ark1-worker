@@ -69,6 +69,7 @@ def merchant_articles(mid, max_pages=15):
     article (issue families interleave in time, so tail-check truncation is
     unsound). Bounded by max_pages; huge merchants mark truncation."""
     out = []
+    zero_streak = 0
     for p in range(1, max_pages+1):
         try: lst = merchant_page(mid, p)
         except Exception: break
@@ -77,8 +78,11 @@ def merchant_articles(mid, max_pages=15):
         if len(lst) < 100: break
         target = pick_issues(out)
         if not target: break
-        if not any(_iss(a) in target for a in lst):
-            break
+        if any(_iss(a) in target for a in lst):
+            zero_streak = 0
+        else:
+            zero_streak += 1
+            if zero_streak >= 2: break
     return out
 
 def article_detail(aid):
@@ -154,7 +158,21 @@ def main():
         for a in arts:
             if _iss(a) in issues:
                 tasks.append((mid, name, _iss(a), a["id"], a.get("expertName","")))
-    print(f"target articles={len(tasks)}", flush=True)
+    # carry-forward: previously captured articles stay monitored even if the
+    # listing pagination jitters them out (batch-publish timestamp ties make
+    # page boundaries unstable). grouped per (issue, merchant) file in scope.
+    seen = {(t[0], t[2], t[3]) for t in tasks}
+    carried = 0
+    scope = {(t[0], t[2]) for t in tasks}
+    for (mid, iss) in sorted(scope):
+        fpath = os.path.join(DATA, "issues", iss, f"{mid}.json")
+        old = load_json(fpath) or {}
+        for oa in old.get("articles", []):
+            if not isinstance(oa, dict) or not oa.get("id"): continue
+            if (mid, iss, oa["id"]) not in seen:
+                tasks.append((mid, old.get("merchant_name") or str(mid), iss, oa["id"], oa.get("expert", "")))
+                seen.add((mid, iss, oa["id"])); carried += 1
+    print(f"target articles={len(tasks)} (carried-forward={carried})", flush=True)
 
     details = {}
     def one(t):
@@ -179,7 +197,17 @@ def main():
         for aid, expert in grp["items"]:
             det, err = details.get(aid, (None, "missing"))
             if det is None:
-                if str(aid) in old_map: new_arts.append(old_map[str(aid)]); continue
+                if str(aid) in old_map:
+                    keep = dict(old_map[str(aid)])
+                    miss = (keep.get("detail_missing") or 0) + 1
+                    keep["detail_missing"] = miss
+                    if miss >= 3:
+                        tcount += 1
+                        tamper_events.append({"at": ts, "article_id": aid, "merchant_id": mid,
+                            "merchant": name, "issue": iss, "fields": ["__removed__"],
+                            "title": (keep.get("title") or "")[:80]})
+                        continue  # dropped from snapshot after sustained absence
+                    new_arts.append(keep); continue
                 new_arts.append({"id": aid, "error": err}); continue
             rec = norm_record(det, expert)
             o = old_map.get(str(aid))
@@ -203,12 +231,6 @@ def main():
                         "merchant": name, "issue": iss, "fields": ["__added__"],
                         "title": (rec.get("title") or "")[:80]})
             new_arts.append(rec)
-        for oid, oa in old_map.items():
-            if all(x.get("id") != oa["id"] for x in new_arts):
-                tcount += 1
-                tamper_events.append({"at": ts, "article_id": oa["id"], "merchant_id": mid,
-                    "merchant": name, "issue": iss, "fields": ["__removed__"],
-                    "title": (oa.get("title") or "")[:80]})
         doc = {"merchant_id": mid, "merchant_name": name, "issue": iss,
                "article_count": len(new_arts), "articles": new_arts}
         if dump(fpath, doc): changed_files += 1
