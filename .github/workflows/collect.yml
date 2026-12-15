@@ -1,0 +1,67 @@
+name: collect
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"   # VPS cron 精确触发为主，schedule兜底
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone evidence repo (data dir)
+        uses: actions/checkout@v4
+        with:
+          repository: suwei8/ark1-store
+          token: ${{ secrets.EVIDENCE_PUSH_TOKEN }}
+          path: evidence
+
+      - name: Run collector
+        env:
+          ADMIN_API: ${{ secrets.ADMIN_API }}
+          TARGET_CAPI: ${{ secrets.TARGET_CAPI }}
+        run: |
+          cd evidence
+          python3 ../scripts/collect.py
+
+      - name: Commit & push snapshots
+        working-directory: evidence
+        run: |
+          git config user.name "ark1-bot"
+          git config user.email "collector@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "NO_CHANGES"
+          else
+            n=$(git diff --cached --name-only | wc -l)
+            git commit -m "snapshot $(date -u +%Y-%m-%dT%H:%MZ) · ${n} files changed"
+            git push
+          fi
+
+      - name: Deploy dashboard to Cloudflare Pages
+        working-directory: evidence
+        env:
+          CLOUDFLARE_EMAIL: ${{ vars.CF_EMAIL }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+        run: |
+          if [ -f index.html ]; then
+            npm install -g wrangler@3 --silent
+            npx wrangler pages deploy . --project-name=ark1 --branch=main --commit-dirty=true
+          else
+            echo "no index.html yet, skip deploy"
+          fi
