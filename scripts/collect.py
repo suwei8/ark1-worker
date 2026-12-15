@@ -120,10 +120,15 @@ def is_backdated(rec, first_seen, grace_min=60):
     except Exception:
         return False
 
+SETTLE_FIELDS = {"lottery_number", "win_tag", "win_tag2", "status"}
+
 def diff_article(old, new):
     ch = {}
     for f in WATCH:
-        if old.get(f) != new.get(f): ch[f] = {"old": old.get(f), "new": new.get(f)}
+        if old.get(f) == new.get(f): continue
+        if f in SETTLE_FIELDS and not old.get(f):
+            continue  # first-settlement fill (null/empty -> value) is platform routine
+        ch[f] = {"old": old.get(f), "new": new.get(f)}
     return ch or None
 
 def load_json(p):
