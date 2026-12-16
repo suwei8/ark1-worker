@@ -6,7 +6,8 @@ Site articles snapshot archiver (global concurrent)
 - output data/issues/{issue}/{merchant_id}.json + data/index.json + data/tamper_log.json
 - files only rewritten when changed -> git diff = tamper evidence
 """
-import json, urllib.request, base64, hashlib, sys, os, time
+import json, urllib.request, base64, hashlib, sys, os, time, threading
+import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 
@@ -16,14 +17,22 @@ DATA  = os.environ.get("DATA_DIR", "data")
 CST   = timezone(timedelta(hours=8))
 WATCH = ["content","append_content","paid_images","intro","intro_images",
          "title","price","lottery_number","win_tag","win_tag2","status","issue_no"]
-UA = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+UA = {"User-Agent":"Mozilla/5.0 (Linux; Android 13; 2304FPN6DC Build/TKQ1.221114.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/118.0.0.0 Mobile Safari/537.36 XWEB/1180075 MMWEBSDK/20231002 MMWEBID/62286 MicroMessenger/8.0.44.2502(0x28002C3D) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64"}
 WORKERS = int(os.environ.get("WORKERS","20"))
+
+_tls = threading.local()
+def _sess():
+    s = getattr(_tls, "s", None)
+    if s is None:
+        s = requests.Session()
+        s.headers.update(UA)
+        _tls.s = s
+    return s
 
 def g(url, retries=3):
     for i in range(retries):
         try:
-            r = urllib.request.Request(url, headers=UA)
-            return json.loads(urllib.request.urlopen(r, timeout=25).read())
+            return _sess().get(url, timeout=25).json()
         except Exception:
             if i == retries-1: raise
             time.sleep(1.2*(i+1))
@@ -144,6 +153,10 @@ def dump(path, obj):
 def main():
     ts = now()
     pubs = publishers()
+    wl = os.environ.get("SCAN_MERCHANTS")
+    if wl:
+        ids = {int(x) for x in wl.split(",") if x.strip()}
+        pubs = [p for p in pubs if p.get("id") in ids]
     print(f"[{ts}] publishers={len(pubs)}", flush=True)
 
     mart = {}
@@ -177,10 +190,35 @@ def main():
             if (mid, iss, oa["id"]) not in seen:
                 tasks.append((mid, old.get("merchant_name") or str(mid), iss, oa["id"], oa.get("expert", "")))
                 seen.add((mid, iss, oa["id"])); carried += 1
+    if os.environ.get("SCAN_LATEST_ONLY"):
+        fam = {}
+        for t in tasks:
+            fam.setdefault(len(t[2]), set()).add(t[2])
+        keep = {}
+        for ln, ss in fam.items():
+            try: keep[ln] = set(sorted(ss, key=lambda x: int(x), reverse=True)[:2])
+            except ValueError: keep[ln] = set(sorted(ss, reverse=True)[:2])
+        tasks = [t for t in tasks if t[2] in keep.get(len(t[2]), ())]
+        kept = sorted({i for v in keep.values() for i in v})
+        print(f"SCAN_LATEST_ONLY: issues={kept} tasks={len(tasks)}", flush=True)
     print(f"target articles={len(tasks)} (carried-forward={carried})", flush=True)
 
+    skip_fetch = {}
+    scan_cats = os.environ.get("SCAN_CATS")
+    if scan_cats:
+        cats = {int(x) for x in scan_cats.split(",") if x.strip()}
+        for t in list(tasks):
+            mid, iss, aid = t[0], t[2], t[3]
+            old = load_json(os.path.join(DATA, "issues", iss, f"{mid}.json")) or {}
+            om = {str(x["id"]): x for x in old.get("articles", [])}
+            oa = om.get(str(aid))
+            if oa is not None and oa.get("category_id") not in cats:
+                skip_fetch[aid] = True
+        if skip_fetch:
+            print(f"SCAN_CATS={sorted(cats)}: passthrough={len(skip_fetch)} fetch={len(tasks)-len(skip_fetch)}", flush=True)
     details = {}
     def one(t):
+        if t[3] in skip_fetch: return (t, "SKIP", None)
         try: return (t, article_detail(t[3]), None)
         except Exception as e: return (t, None, str(e)[:120])
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
@@ -200,6 +238,8 @@ def main():
         old_map = {str(x["id"]): x for x in old.get("articles", [])}
         new_arts, tcount = [], 0
         for aid, expert in grp["items"]:
+            if aid in skip_fetch and str(aid) in old_map:
+                new_arts.append(old_map[str(aid)]); continue
             det, err = details.get(aid, (None, "missing"))
             if det is None:
                 if str(aid) in old_map:
