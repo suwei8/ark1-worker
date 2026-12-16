@@ -50,7 +50,11 @@ jobs:
           else
             n=$(git diff --cached --name-only | wc -l)
             git commit -m "snapshot $(date -u +%Y-%m-%dT%H:%MZ) · ${n} files changed"
-            git push
+            for i in 1 2 3; do
+              if git push; then break; fi
+              echo "push rejected, rebase onto origin/main and retry ($i)"
+              git pull --rebase origin main || exit 1
+            done
           fi
 
       - name: Deploy dashboard to Cloudflare Pages
